@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TALENT CORE JD j.d.o.o.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Inter', sans-serif;
+    background:#f4f7fb;
+    color:#1f2937;
+    line-height:1.7;
+    overflow-x:hidden;
+}
+
+img{
+    width:100%;
+    display:block;
+    border-radius:22px;
+    object-fit:cover;
+}
+
+a{
+    text-decoration:none;
+}
+
+.container{
+    width:min(1200px, 92%);
+    margin:auto;
+}
+
+section{
+    padding:100px 0;
+}
+
+.section-title{
+    text-align:center;
+    font-size:2.8rem;
+    margin-bottom:18px;
+    color:#0f172a;
+    font-weight:800;
+}
+
+.section-subtitle{
+    text-align:center;
+    max-width:760px;
+    margin:0 auto 60px;
+    color:#667085;
+    font-size:1.05rem;
+}
+
+nav{
+    position:fixed;
+    width:100%;
+    top:0;
+    left:0;
+    z-index:999;
+    background:rgba(8,15,30,0.88);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.nav-wrapper{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 0;
+}
+
+.logo{
+    color:white;
+    font-size:1.1rem;
+    font-weight:800;
+    letter-spacing:0.5px;
+}
+
+.menu{
+    display:flex;
+    gap:28px;
+    align-items:center;
+}
+
+.menu a{
+    color:#e5e7eb;
+    font-size:0.96rem;
+    transition:0.3s;
+    position:relative;
+}
+
+.menu a::after{
+    content:'';
+    position:absolute;
+    left:0;
+    bottom:-6px;
+    width:0;
+    height:2px;
+    background:#60a5fa;
+    transition:0.3s;
+}
+
+.menu a:hover::after{
+    width:100%;
+}
+
+.menu a:hover{
+    color:#60a5fa;
+}
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+    background:
+    linear-gradient(rgba(6,12,24,0.78), rgba(6,12,24,0.86)),
+    url('https://images.pexels.com/photos/8367809/pexels-photo-8367809.jpeg') center/cover no-repeat;
+}
+
+.hero::before{
+    content:'';
+    position:absolute;
+    width:700px;
+    height:700px;
+    background:rgba(37,99,235,0.22);
+    border-radius:50%;
+    filter:blur(120px);
+    top:-250px;
+    right:-150px;
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    max-width:760px;
+    padding-top:70px;
+}
+
+.hero h1{
+    color:white;
+    font-size:4.3rem;
+    line-height:1.08;
+    margin-bottom:28px;
+    font-weight:800;
+}
+
+.hero p{
+    color:#d1d5db;
+    font-size:1.13rem;
+    margin-bottom:38px;
+    max-width:700px;
+}
+
+.btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:16px 34px;
+    border-radius:14px;
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+    color:white;
+    font-weight:700;
+    transition:0.35s;
+    box-shadow:0 15px 30px rgba(37,99,235,0.28);
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 18px 38px rgba(37,99,235,0.36);
+}
+
+.services-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:30px;
+}
+
+.card{
+    background:white;
+    border-radius:26px;
+    padding:34px;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 15px 40px rgba(15,23,42,0.06);
+    transition:0.35s;
+    border:1px solid rgba(226,232,240,0.9);
+}
+
+.card::before{
+    content:'';
+    position:absolute;
+    width:120px;
+    height:120px;
+    background:rgba(37,99,235,0.06);
+    border-radius:50%;
+    top:-45px;
+    right:-45px;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 22px 45px rgba(15,23,42,0.12);
+}
+
+.icon{
+    width:70px;
+    height:70px;
+    border-radius:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,#dbeafe,#bfdbfe);
+    font-size:1.8rem;
+    margin-bottom:22px;
+}
+
+.card h3{
+    font-size:1.25rem;
+    margin-bottom:14px;
+    color:#0f172a;
+}
+
+.card p{
+    color:#667085;
+    font-size:0.98rem;
+}
+
+.two-col{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:70px;
+    align-items:center;
+}
+
+.content-box h2{
+    font-size:2.6rem;
+    margin-bottom:24px;
+    color:#0f172a;
+}
+
+.content-box p{
+    margin-bottom:18px;
+    color:#667085;
+}
+
+.custom-list{
+    margin-top:24px;
+    padding-left:20px;
+}
+
+.custom-list li{
+    margin-bottom:12px;
+    color:#475467;
+}
+
+.process{
+    background:
+    linear-gradient(rgba(10,17,33,0.92), rgba(10,17,33,0.94)),
+    url('https://images.pexels.com/photos/245219/pexels-photo-245219.jpeg') center/cover no-repeat;
+    color:white;
+}
+
+.process .section-title,
+.process .section-subtitle{
+    color:white;
+}
+
+.steps{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:25px;
+}
+
+.step{
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:24px;
+    padding:35px 28px;
+    transition:0.35s;
+    backdrop-filter:blur(10px);
+}
+
+.step:hover{
+    transform:translateY(-6px);
+    background:rgba(255,255,255,0.12);
+}
+
+.step-icon{
+    width:72px;
+    height:72px;
+    border-radius:20px;
+    background:linear-gradient(135deg,#2563eb,#3b82f6);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:2rem;
+    margin-bottom:22px;
+    box-shadow:0 12px 25px rgba(37,99,235,0.28);
+}
+
+.step h3{
+    margin-bottom:14px;
+    font-size:1.2rem;
+}
+
+.step p{
+    color:#d1d5db;
+    font-size:0.95rem;
+}
+
+.mission-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:28px;
+}
+
+.cta{
+    position:relative;
+    overflow:hidden;
+    border-radius:36px;
+    text-align:center;
+    padding:90px 40px;
+    background:
+    linear-gradient(rgba(29,78,216,0.88), rgba(29,78,216,0.9)),
+    url('https://images.pexels.com/photos/9300734/pexels-photo-9300734.jpeg') center/cover no-repeat;
+}
+
+.cta::before{
+    content:'';
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:rgba(255,255,255,0.08);
+    border-radius:50%;
+    top:-220px;
+    right:-120px;
+}
+
+.cta h2{
+    position:relative;
+    color:white;
+    font-size:3rem;
+    margin-bottom:20px;
+    z-index:2;
+}
+
+.cta p{
+    position:relative;
+    max-width:760px;
+    margin:0 auto 32px;
+    color:#dbeafe;
+    z-index:2;
+}
+
+.cta .btn{
+    position:relative;
+    z-index:2;
+    background:white;
+    color:#1d4ed8;
+    box-shadow:0 15px 35px rgba(0,0,0,0.18);
+}
+
+.cta .btn:hover{
+    background:#f8fafc;
+    color:#1e40af;
+    box-shadow:0 20px 40px rgba(0,0,0,0.24);
+}
+
+.faq-item{
+    background:white;
+    padding:30px;
+    border-radius:22px;
+    margin-bottom:20px;
+    box-shadow:0 12px 30px rgba(15,23,42,0.05);
+}
+
+.faq-item h3{
+    margin-bottom:12px;
+    color:#0f172a;
+}
+
+.faq-item p{
+    color:#667085;
+}
+
+.contact-wrapper{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+}
+
+.contact-info{
+    background:
+    linear-gradient(rgba(15,23,42,0.94), rgba(15,23,42,0.96)),
+    url('https://images.pexels.com/photos/3747070/pexels-photo-3747070.jpeg') center/cover no-repeat;
+    border-radius:30px;
+    padding:45px;
+    color:white;
+    position:relative;
+    overflow:hidden;
+}
+
+.contact-info::before{
+    content:'';
+    position:absolute;
+    width:300px;
+    height:300px;
+    background:rgba(37,99,235,0.18);
+    border-radius:50%;
+    right:-100px;
+    bottom:-100px;
+    filter:blur(20px);
+}
+
+.contact-info h3{
+    position:relative;
+    z-index:2;
+    margin-bottom:28px;
+    font-size:2rem;
+}
+
+.contact-info p{
+    position:relative;
+    z-index:2;
+    color:#d1d5db;
+    margin-bottom:20px;
+}
+
+form{
+    background:white;
+    padding:45px;
+    border-radius:30px;
+    box-shadow:0 18px 40px rgba(15,23,42,0.08);
+}
+
+.form-group{
+    margin-bottom:22px;
+}
+
+input,
+textarea{
+    width:100%;
+    padding:16px;
+    border-radius:14px;
+    border:1px solid #d0d5dd;
+    font-size:1rem;
+    font-family:inherit;
+    transition:0.3s;
+    background:#f9fafb;
+}
+
+input:focus,
+textarea:focus{
+    outline:none;
+    border-color:#2563eb;
+    background:white;
+    box-shadow:0 0 0 4px rgba(37,99,235,0.12);
+}
+
+textarea{
+    min-height:150px;
+    resize:vertical;
+}
+
+.error{
+    color:#dc2626;
+    font-size:0.9rem;
+    margin-top:6px;
+}
+
+.success-message{
+    display:none;
+    margin-top:22px;
+    padding:16px;
+    border-radius:14px;
+    background:#dcfce7;
+    color:#166534;
+    font-weight:600;
+}
+
+footer{
+    background:#070e1c;
+    padding:40px 0;
+    text-align:center;
+    color:#cbd5e1;
+}
+
+footer p{
+    margin-bottom:10px;
+}
+
+@media(max-width:1100px){
+
+    .services-grid,
+    .steps,
+    .mission-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:900px){
+
+    .two-col,
+    .contact-wrapper{
+        grid-template-columns:1fr;
+    }
+
+    .hero h1{
+        font-size:3rem;
+    }
+
+    .menu{
+        display:none;
+    }
+
+}
+
+@media(max-width:700px){
+
+    .services-grid,
+    .steps,
+    .mission-grid{
+        grid-template-columns:1fr;
+    }
+
+    .hero h1{
+        font-size:2.5rem;
+    }
+
+    .section-title{
+        font-size:2.2rem;
+    }
+
+    .cta h2{
+        font-size:2.2rem;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="container nav-wrapper">
+
+<div class="logo">
+TALENT CORE JD j.d.o.o.
+</div>
+
+<div class="menu">
+<a href="#services">Usluge</a>
+<a href="#advantages">Prednosti</a>
+<a href="#process">Način rada</a>
+<a href="#about">O nama</a>
+<a href="#mission">Misija</a>
+<a href="#faq">Pitanja</a>
+<a href="#contact">Kontakt</a>
+</div>
+
+</div>
+</nav>
+
+<section class="hero">
+
+<div class="container">
+
+<div class="hero-content">
+
+<h1>
+Pouzdana poslovna podrška za suvremene tvrtke
+</h1>
+
+<p>
+TALENT CORE JD j.d.o.o. pruža profesionalne usluge u području IT zapošljavanja,
+tehničke podrške, administrativnog poslovanja i financijskog savjetovanja.
+Pomažemo tvrtkama unaprijediti poslovne procese, pronaći kvalitetne stručnjake
+i donositi sigurnije poslovne odluke.
+</p>
+
+<a href="#contact" class="btn">
+Zatražite savjetovanje
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="services">
+
+<div class="container">
+
+<h2 class="section-title">
+Naše usluge
+</h2>
+
+<p class="section-subtitle">
+Povezujemo tehnološko znanje, poslovnu organizaciju i strateško savjetovanje
+kako bismo klijentima pružili učinkovita i dugoročna rješenja.
+</p>
+
+<div class="services-grid">
+
+<div class="card">
+<div class="icon">💻</div>
+
+<h3>
+Zapošljavanje IT stručnjaka
+</h3>
+
+<p>
+Pronalaženje kvalificiranih IT stručnjaka za domaće i međunarodne projekte,
+uključujući procjenu znanja i odabir kandidata.
+</p>
+</div>
+
+<div class="card">
+<div class="icon">🛠️</div>
+
+<h3>
+Informatička podrška
+</h3>
+
+<p>
+Tehnička podrška poslovnim sustavima, održavanje infrastrukture
+i pomoć korisnicima u svakodnevnom radu.
+</p>
+</div>
+
+<div class="card">
+<div class="icon">📋</div>
+
+<h3>
+Administrativne usluge
+</h3>
+
+<p>
+Organizacija dokumentacije, koordinacija poslovnih aktivnosti
+i podrška administrativnim procesima.
+</p>
+</div>
+
+<div class="card">
+<div class="icon">♻️</div>
+
+<h3>
+Organizacijska podrška
+</h3>
+
+<p>
+Savjetovanje vezano uz organizaciju poslovanja, učinkovito upravljanje
+resursima i održive poslovne procese.
+</p>
+</div>
+
+<div class="card">
+<div class="icon">📈</div>
+
+<h3>
+Investicijsko savjetovanje
+</h3>
+
+<p>
+Analiza poslovnih prilika i podrška pri donošenju strateških
+investicijskih odluka.
+</p>
+</div>
+
+<div class="card">
+<div class="icon">💼</div>
+
+<h3>
+Financijsko savjetovanje
+</h3>
+
+<p>
+Financijska analiza, optimizacija troškova i profesionalna podrška
+u planiranju poslovnog razvoja.
+</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="advantages">
+
+<div class="container">
+
+<div class="two-col">
+
+<div>
+<img src="https://images.pexels.com/photos/7674617/pexels-photo-7674617.jpeg" alt="Poslovni tim">
+</div>
+
+<div class="content-box">
+
+<h2>
+Zašto odabrati nas
+</h2>
+
+<p>
+Naš pristup temelji se na profesionalnosti, transparentnosti i
+dugoročnoj suradnji s klijentima. Fokusirani smo na kvalitetu usluge
+i stvarne poslovne rezultate.
+</p>
+
+<ul class="custom-list">
+<li>Individualan pristup svakom projektu i klijentu</li>
+<li>Iskusni stručnjaci iz područja IT-a i poslovnog savjetovanja</li>
+<li>Brza komunikacija i učinkovita organizacija rada</li>
+<li>Fleksibilna rješenja prilagođena potrebama tržišta</li>
+<li>Pouzdanost, sigurnost i profesionalna podrška</li>
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="process" id="process">
+
+<div class="container">
+
+<h2 class="section-title">
+Kako radimo
+</h2>
+
+<p class="section-subtitle">
+Jasno definiran proces rada omogućuje kvalitetnu suradnju i dugoročne rezultate.
+</p>
+
+<div class="steps">
+
+<div class="step">
+
+<div class="step-icon">🔍</div>
+
+<h3>
+Analiza potreba
+</h3>
+
+<p>
+Upoznajemo poslovne ciljeve i potrebe klijenta kako bismo definirali
+optimalan smjer suradnje.
+</p>
+
+</div>
+
+<div class="step">
+
+<div class="step-icon">🧩</div>
+
+<h3>
+Planiranje rješenja
+</h3>
+
+<p>
+Izrađujemo učinkovitu strategiju i određujemo konkretne korake
+za provedbu projekta.
+</p>
+
+</div>
+
+<div class="step">
+
+<div class="step-icon">⚙️</div>
+
+<h3>
+Provedba aktivnosti
+</h3>
+
+<p>
+Provodimo dogovorene aktivnosti uz stalnu komunikaciju
+i kontrolu kvalitete.
+</p>
+
+</div>
+
+<div class="step">
+
+<div class="step-icon">🤝</div>
+
+<h3>
+Dugoročna podrška
+</h3>
+
+<p>
+Ostajemo dostupni za daljnje savjetovanje, tehničku pomoć
+i razvoj poslovanja.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="about">
+
+<div class="container">
+
+<div class="two-col">
+
+<div class="content-box">
+
+<h2>
+O našoj tvrtki
+</h2>
+
+<p>
+TALENT CORE JD j.d.o.o. osnovan je s ciljem pružanja kvalitetnih
+poslovnih i tehnoloških usluga tvrtkama koje žele stabilan razvoj
+i pouzdanu podršku.
+</p>
+
+<p>
+Povezujemo stručnost iz područja informatike, administracije
+i financijskog savjetovanja kako bismo klijentima omogućili
+učinkovitije i organiziranije poslovanje.
+</p>
+
+<p>
+Vjerujemo u dugoročnu suradnju, profesionalnu komunikaciju
+i odgovoran pristup svakom projektu.
+</p>
+
+</div>
+
+<div>
+<img src="https://images.pexels.com/photos/9300765/pexels-photo-9300765.jpeg" alt="Uredski prostor">
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="mission">
+
+<div class="container">
+
+<h2 class="section-title">
+Naša misija i vrijednosti
+</h2>
+
+<p class="section-subtitle">
+Gradimo poslovna partnerstva temeljena na povjerenju, stručnosti i održivom razvoju.
+</p>
+
+<div class="mission-grid">
+
+<div class="card">
+
+<h3>
+Naša misija
+</h3>
+
+<p>
+Pružiti klijentima kvalitetnu podršku kroz suvremena poslovna rješenja,
+profesionalno savjetovanje i učinkovitu organizaciju rada.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+Naša vizija
+</h3>
+
+<p>
+Postati prepoznatljiv partner za IT i poslovne usluge na regionalnom
+i međunarodnom tržištu.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+Naše vrijednosti
+</h3>
+
+<p>
+Profesionalnost, odgovornost, transparentnost i kontinuirano
+unapređenje kvalitete usluga.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<div class="cta">
+
+<h2>
+Spremni za novu poslovnu suradnju?
+</h2>
+
+<p>
+Obratite nam se i saznajte kako vam možemo pomoći u području
+IT podrške, zapošljavanja i poslovnog savjetovanja.
+</p>
+
+<a href="#contact" class="btn">
+Kontaktirajte nas
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="faq">
+
+<div class="container">
+
+<h2 class="section-title">
+Često postavljana pitanja
+</h2>
+
+<p class="section-subtitle">
+Odgovori na pitanja koja nam klijenti najčešće postavljaju.
+</p>
+
+<div class="faq-item">
+
+<h3>
+S kojim vrstama tvrtki surađujete?
+</h3>
+
+<p>
+Surađujemo s malim, srednjim i velikim tvrtkama iz različitih sektora,
+posebno u području tehnologije i poslovnih usluga.
+</p>
+
+</div>
+
+<div class="faq-item">
+
+<h3>
+Pružate li dugoročnu tehničku podršku?
+</h3>
+
+<p>
+Da, nudimo kontinuiranu tehničku i organizacijsku podršku
+prilagođenu potrebama klijenta.
+</p>
+
+</div>
+
+<div class="faq-item">
+
+<h3>
+Kako mogu zatražiti savjetovanje?
+</h3>
+
+<p>
+Možete nas kontaktirati putem obrasca na stranici
+ili putem elektroničke pošte.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="contact">
+
+<div class="container">
+
+<h2 class="section-title">
+Kontaktirajte nas
+</h2>
+
+<p class="section-subtitle">
+Pošaljite nam upit i odgovorit ćemo vam u najkraćem mogućem roku.
+</p>
+
+<div class="contact-wrapper">
+
+<div class="contact-info">
+
+<h3>
+Kontakt informacije
+</h3>
+
+<p>
+<strong>Adresa:</strong><br>
+Ulica Đure Lučana 25,<br>
+10413 Šiljakovina
+</p>
+
+<p>
+<strong>E-pošta:</strong><br>
+info@talentcorejd.com
+</p>
+
+<p>
+<strong>Radno vrijeme:</strong><br>
+Ponedjeljak – Petak<br>
+09:00 – 17:00
+</p>
+
+</div>
+
+<form id="contactForm">
+
+<div class="form-group">
+<input type="text" id="name" placeholder="Ime i prezime">
+<div class="error" id="nameError"></div>
+</div>
+
+<div class="form-group">
+<input type="email" id="email" placeholder="Adresa e-pošte">
+<div class="error" id="emailError"></div>
+</div>
+
+<div class="form-group">
+<input type="tel" id="phone" placeholder="Broj telefona">
+<div class="error" id="phoneError"></div>
+</div>
+
+<div class="form-group">
+<textarea id="message" placeholder="Vaša poruka"></textarea>
+<div class="error" id="messageError"></div>
+</div>
+
+<button type="submit" class="btn" style="border:none; cursor:pointer;">
+Pošalji poruku
+</button>
+
+<div class="success-message" id="successMessage">
+Vaša poruka je uspješno zaprimljena. Hvala vam na javljanju!
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<div class="container">
+
+<p>
+<strong>TALENT CORE JD j.d.o.o.</strong>
+</p>
+
+<p>
+Profesionalna poslovna i informatička rješenja za suvremene tvrtke.
+</p>
+
+<p>
+© 2026. Sva prava pridržana.
+</p>
+
+</div>
+
+</footer>
+
+<script>
+
+const form = document.getElementById('contactForm');
+
+form.addEventListener('submit', function(e){
+
+e.preventDefault();
+
+let valid = true;
+
+const name = document.getElementById('name').value.trim();
+const email = document.getElementById('email').value.trim();
+const phone = document.getElementById('phone').value.trim();
+const message = document.getElementById('message').value.trim();
+
+document.getElementById('nameError').innerText = '';
+document.getElementById('emailError').innerText = '';
+document.getElementById('phoneError').innerText = '';
+document.getElementById('messageError').innerText = '';
+
+if(name.length < 3){
+document.getElementById('nameError').innerText =
+'Molimo unesite ispravno ime i prezime.';
+valid = false;
+}
+
+const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,}$/i;
+
+if(!emailPattern.test(email)){
+document.getElementById('emailError').innerText =
+'Molimo unesite ispravnu adresu e-pošte.';
+valid = false;
+}
+
+if(phone.length < 6){
+document.getElementById('phoneError').innerText =
+'Molimo unesite ispravan broj telefona.';
+valid = false;
+}
+
+if(message.length < 10){
+document.getElementById('messageError').innerText =
+'Poruka mora sadržavati najmanje 10 znakova.';
+valid = false;
+}
+
+if(valid){
+
+document.getElementById('successMessage').style.display = 'block';
+
+form.reset();
+
+setTimeout(() => {
+document.getElementById('successMessage').style.display = 'none';
+}, 5000);
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
